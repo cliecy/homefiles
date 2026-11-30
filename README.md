@@ -81,8 +81,9 @@ bash tests/run.sh     # pure bash + coreutils + git, all in tmpdirs; 48 checks
 
 ## License
 
-MIT — see [LICENSE](LICENSE). Provenance was verified before
-publishing: every line here is original to this framework, or extracted and
-adapted from the author's own single-author private dotfiles repository;
-no third-party code is bundled. The `hypr-omarchy` desktop tool from the
-same archive is a separate project.
+MIT — see [LICENSE](LICENSE). Provenance was reviewed before publishing:
+the code is original to this framework, or extracted and adapted from the
+author's own private dotfiles repository; that repository's complete
+history was reviewed for third-party code and license markers, and none
+was found. The `hypr-omarchy` desktop tool from the same archive is a
+separate project.
