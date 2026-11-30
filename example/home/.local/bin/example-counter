@@ -1,0 +1,17 @@
+#!/bin/sh
+# example-counter — a program that saves its state the way many real apps
+# do: write a temporary file, then rename it onto the config path. The
+# rename(2) replaces whatever sits at the target path — a symlink planted
+# there by a farm-style manager would be lost, while a plain file (what
+# homefiles deploys) is simply replaced.
+#   after several runs   apply.sh   → restores the seed, old state backed up
+#   or, to keep the runs  sync.sh   → records the grown state in the content dir
+STATE="$HOME/.config/selfcounter/state.ini"
+n=$(sed -n 's/^runs=\([0-9][0-9]*\)$/\1/p' "$STATE" 2>/dev/null) || n=0
+[ "$n" -ge 0 ] 2>/dev/null || n=0
+n=$((n + 1))
+mkdir -p "$(dirname "$STATE")"
+tmp=$(mktemp "$(dirname "$STATE")/.state.XXXXXX")
+printf 'runs=%d\n' "$n" > "$tmp"
+mv -f "$tmp" "$STATE"
+echo "run count: $n"

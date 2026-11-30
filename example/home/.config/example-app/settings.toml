@@ -1,0 +1,6 @@
+# Example application configuration.
+# Managed by homefiles: change it here, then `apply.sh`; or let the app
+# change it on the target, then `sync.sh`.
+theme = "dark"
+[cursor]
+blink = true
